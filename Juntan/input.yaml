@@ -1,0 +1,93 @@
+potential:
+    species:
+        - Fe
+        - P
+    masses:
+        - 1, 58.845
+        - 2, 30.973762
+    bondlengths:
+        - 1, 1, 3.45
+        - 1, 2, 3.45
+        - 2, 2, 3.45
+    coordnums:
+        - 1, 14
+        - 2, 14
+    pair_style: eam/fs
+    FileName: Fe-P.eam.fs
+    Path2Pot: False
+    pair_coeff: False
+force_evaluator:
+    nproc: 1
+    Bin: pylammps
+    RinputOpt: False
+    ImportValue4RinputOpt: True
+    OutFileHeaders:
+       - stress
+    Keys4ImportValue4RinputOpt:
+       - Timestep equal, istep
+    TrialDisps2Basin:
+        TrialDisps2Basin: False
+data:
+    atom_style: molecular
+    FileName: modified_relaxed.dat
+    Relaxed: True
+kinetic_MC:
+    NSteps: 1
+    Temp: 300.0
+    AccStyle: NoAcc
+saddle_point:
+    ValidSPs:
+        CheckConnectivity: True
+active_volume:
+    Style: defects
+    PredefOnly: False
+    NPredef: 1
+    DCut4PDR: 4.0
+    FindDefects:
+        Method: CN
+    DActive: 8.0
+    DBuffer: 1.0
+    DFixed: 10
+    MaxBreadth4Recursive4PDR: 1
+    RecursiveRed: True
+    SortD4PDR: True
+    DCut4noOverlap: 10.0
+    Overlapping: False
+    MaxBreadth4Recursive4AV: NA
+    Exclusive: True
+system:
+    Restart:
+        WriteRestart: False
+spsearch:
+    NSearch: 1
+    SearchBuffer: False
+    LocalRelax:
+        LocalRelax: True
+    HandleVN:
+        RescaleValue: LOGN
+        RescaleVN: True
+        CenterVN: False
+        Ratio4Zero4LOGV: 0.2
+        RescaleVN4insituGSPS: False
+        RescaleValue4insituGSPS: LOGN
+        CenterVN4insituGSPS: False
+        Ratio4Zero4LOGV4insituGSPS: 0.2
+    Preloading:
+        Preload: False
+        LoadPath: GeneratedSPs
+        SortDisps: True
+        FileHeader: DB_b_
+        Ratio4DispLoad: 0.7
+        Method: Files
+        CheckSequence: True
+    MaxStepsize: 0.025
+    DecayStyle: fixed
+    insituGuidedSPS: False
+    Ratio4DispLoad4insituGSPS: 0.9
+    TrialStepsize4insituGSPS: 0.015
+    MaxStepsize4insituGSPS: 0.05
+    NMax4Trans4insituGSPS: 1200
+    NMaxSPs4insituGSPS: 200
+visual:
+    Write_Data_SPs:
+        Sel_iSPs: ALL

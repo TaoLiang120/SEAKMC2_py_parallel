@@ -13,6 +13,7 @@ potential:
         - P
     masses:
         - 1, 55.847
+        - 2, 30.973762
     bondlengths:
         - 1, 1, 2.5
     coordnums:
@@ -24,9 +25,9 @@ potential:
 force_evaluator:
     Bin: pylammps
     Screen: False
-    RinputOpt: in.relax
+    RinputOpt: False
     TrialDisps2Basin:
-        TrialDisps2Basin: True
+        TrialDisps2Basin: False
         Rinput4TDB: in.TDB
         Ref_Length: 28.5
         Target_StrainRate: 0.1
@@ -39,11 +40,11 @@ force_evaluator:
         Keys4ImportValue4RinputTDB:
             - displacement equal, displacement
 data:
-    atom_style: atomic
-    FileName: SIA_Tet.dat
-    Relaxed: False
+    atom_style: molecular
+    FileName: data.vac
+    Relaxed: True
 kinetic_MC:
-    NSteps: 2
+    NSteps: 1
     Temp: 300.0
     AccStyle: NoAcc
 saddle_point:
@@ -51,7 +52,9 @@ saddle_point:
         CheckConnectivity: True
 active_volume:
     Style: defects
-    DCut4PDR: 6.0
+    PDReduction: True
+    RecursiveRed: False
+    DCut4PDR: 1.0
     FindDefects:
         Method: CN
         ReferenceData: Fe2000.dat
@@ -60,10 +63,11 @@ active_volume:
     DBuffer: 1.0
     DFixed: 6
     Overlapping: False
+    MaxBreadth4Recursive4AV: 3
 spsearch:
     NSearch: 3
     SearchBuffer: False
-    insituGuidedSPS: True
+    insituGuidedSPS: False
     TrialStepsize4insituGSPS: 0.015
     MaxStepsize4insituGSPS: 0.05
     Ratio4DispLoad4insituGSPS: 1.0
@@ -71,3 +75,4 @@ spsearch:
     NMax4Trans4insituGSPS: 1000
     LocalRelax:
         LocalRelax: True
+    Master_Slave: False

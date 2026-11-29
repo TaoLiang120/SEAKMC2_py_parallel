@@ -52,9 +52,11 @@ def spsearch_search_single(nproc_task, thiscolor, comm_split,
     thisAVd = ActiveVolumeSPS.from_activevolume(idsps, thisAV)
     if comm_split.Get_rank() == 0:
         thisVN = generate_VN(thissett.spsearch, thisVNS, thisAVd.nactive, SNC=SNC, dmAV=dynmatAV)
+        #print(f"===color:{thiscolor} thisVN: {thisVN[:, 0]} ===")
     else:
         thisVN = None
     if comm_split.Get_size() > 1: thisVN = comm_split.bcast(thisVN, root=0)
+
     if thissett.spsearch["Method"].upper() == "DIMER":
         thispredisp = []
         if idsps < len(Pre_Disps):

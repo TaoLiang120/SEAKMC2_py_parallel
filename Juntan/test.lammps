@@ -1,0 +1,83 @@
+units         metal
+dimension     3
+atom_style    molecular
+atom_modify   map array
+boundary      p p p
+
+read_data     Runner_0/tmp0.dat
+
+variable displacement equal 0.01
+variable Timestep equal 1 
+pair_style        mlip mlip.ini
+pair_coeff        * *
+
+region Inner block 8 158.8 INF INF INF INF units box
+group inner region Inner
+region Stat block 18 148 INF INF INF INF units box
+group stat region Stat
+region Upper block 158.8 INF INF INF INF INF units box
+group upper region Upper
+
+
+group outer subtract all inner
+
+
+
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+
+
+thermo 10
+thermo_style custom step etotal press pxx pyy pzz pxy vol
+
+log ${Timestep}log.tst
+timestep    0.001
+compute     pe  all pe
+compute     ke  all ke
+
+
+displace_atoms upper move 0 0 ${displacement} units box
+displace_atoms inner ramp z 0.0000 ${displacement} x 8 158.8  units box
+#displace_atoms gfixed move 0 0 ${displacement} units box
+
+fix 1 outer setforce 0 0 0
+#fix 1 gfixed setforce 0 0 0
+
+minimize  1.0e-25 1.0e-25 5000 5000
+
+unfix 1
+
+#variable pp1 equal 1*$a
+variable p2 equal "-pxx"
+variable p3 equal "-pyy"
+variable p4 equal "-pzz"
+variable p5 equal "-pxy"
+variable p6 equal "-pxz"
+variable p7 equal "-pyz"
+
+fix 77 all print 1 "${Timestep} ${p2} ${p3} ${p4} ${p5} ${p6} ${p7}" append ScrewMS.txt screen no title ""
+
+compute myCNA all cna/atom 3.901
+
+# make sure the current coordinates / neighbor info are up to date
+compute cnaSum all reduce sum c_myCNA
+
+thermo_style custom step etotal press pxx pyy pzz pxy vol c_cnaSum
+
+run 0 post no
+
+# select atoms whose CNA value is 5
+# in LAMMPS cna/atom: 1=fcc, 2=hcp, 3=bcc, 4=icosahedral, 5=unknown
+#variable is_cna5 atom "c_myCNA == 5"
+variable is_cna5 atom "(c_myCNA == 5) && (x >= 50.0) && (x <= 125.0)"
+variable not_cna5 atom "(c_myCNA != 5)"
+
+group cna5 variable is_cna5
+group cna0 variable not_cna5
+
+# change their molecule ID to 0
+set group cna5 mol 0
+set group cna0 mol -2
+
+run    0
+write_data     Runner_0/tmp1.dat

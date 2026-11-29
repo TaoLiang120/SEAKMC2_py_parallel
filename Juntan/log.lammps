@@ -1,0 +1,118 @@
+LAMMPS (28 Mar 2023 - Update 1)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+units         metal
+dimension     3
+atom_style    molecular
+atom_modify   map array
+boundary      p p p
+pair_style    eam/fs
+read_data     Runner_0/tmp0.dat
+Reading data file ...
+  triclinic box = (0 0 0) to (180.70677 49.021373 216.72025) with tilt (0 0 0)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  132278 atoms
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     0 = max # of 1-2 neighbors
+     0 = max # of 1-3 neighbors
+     0 = max # of 1-4 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.012 seconds
+  read_data CPU = 0.293 seconds
+pair_coeff    * * /Users/taoliang/PycharmProjects/SEAKMC2_py_parallel/Juntan/Fe-P.eam.fs  Fe P
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep    0.002000
+compute     pe  all pe
+compute     ke  all ke
+minimize  0.0 1.0e-6 1000   10000
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.3
+  ghost atom cutoff = 7.3
+  binsize = 3.65, bins = 50 14 60
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/fs, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton/tri
+      stencil: half/bin/3d/tri
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 122 | 122 | 122 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -527785.81      0             -527785.81     -6457.4202    
+       384   0             -528579.08      0             -528579.08     -3004.1371    
+Loop time of 194.928 on 1 procs for 384 steps with 132278 atoms
+
+98.2% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      -527785.80932613  -528579.081983921  -528579.081983921
+  Force two-norm initial, final = 125.70037 0.0014321822
+  Force max component initial, final = 0.95413168 0.00032949203
+  Final line search alpha, max atom move = 0.00390625 1.2870783e-06
+  Iterations, force evaluations = 384 779
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 192.1      | 192.1      | 192.1      |   0.0 | 98.55
+Bond    | 0.00026538 | 0.00026538 | 0.00026538 |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.46002    | 0.46002    | 0.46002    |   0.0 |  0.24
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.371      |            |       |  1.22
+
+Nlocal:         132278 ave      132278 max      132278 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:          59992 ave       59992 max       59992 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:    8.83376e+06 ave 8.83376e+06 max 8.83376e+06 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 8833760
+Ave neighs/atom = 66.781778
+Ave special neighs/atom = 0
+Neighbor list builds = 0
+Dangerous builds = 0
+run    0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 108.5 | 108.5 | 108.5 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+       384   0             -528579.08      0             -528579.08     -3004.1371    
+Loop time of 1.042e-06 on 1 procs for 0 steps with 132278 atoms
+
+191.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Bond    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.042e-06  |            |       |100.00
+
+Nlocal:         132278 ave      132278 max      132278 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:          60000 ave       60000 max       60000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:     8.8343e+06 ave  8.8343e+06 max  8.8343e+06 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 8834305
+Ave neighs/atom = 66.785898
+Ave special neighs/atom = 0
+Neighbor list builds = 0
+Dangerous builds = 0
+write_data     Runner_0/tmp1.dat
+System init for write_data ...
+Total wall time: 0:03:16
