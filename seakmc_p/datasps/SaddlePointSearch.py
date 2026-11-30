@@ -74,14 +74,18 @@ def spsearch_search_single(nproc_task, thiscolor, comm_split,
                 thisspsearch.dimer_re_search(thisSPS, nactive=thisAV.nactive + thisAV.nbuffer)
         thisspsearch.dimer_finalize()  ##local relaxation
 
-        if CalPref and thisspsearch.ISVALID:
+        # OutDynMat: SP and FI dynamic matrices are output whenever the AV dynamic matrix is available
+        OutDM = thissett.dynamic_matrix["OutDynMat"] and dynmatAV is not None
+        if (CalPref or OutDM) and thisspsearch.ISVALID:
             if not Precursor:
                 toDel = thisspsearch.is_to_be_delete()
                 if not toDel:
-                    thisspsearch.calculate_prefactor()
-                    if thissett.dynamic_matrix["OutDynMat"]:
-                        if not Precursor:
-                            thisspsearch.calculate_dynamic_matrix(config="FI")
+                    if CalPref:
+                        thisspsearch.calculate_prefactor()
+                    else:
+                        thisspsearch.calculate_dynamic_matrix(config="SP")
+                    if OutDM:
+                        thisspsearch.calculate_dynamic_matrix(config="FI")
         thisspsearch.dimer_finish()  ##
 
     thisSP = SaddlePoint(idav, idsps, idsps + 1, thisspsearch.BARR, thisspsearch.PREF, thisspsearch.EBIAS,
