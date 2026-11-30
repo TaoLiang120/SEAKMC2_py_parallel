@@ -18,5 +18,5 @@ setup(
     description='Self Evolution Adaptive Kinetic Monte Carlo',
     author='Tao Liang',
     author_email='xhtliang120@gmail.com',
-    url='https://github.com/TaoLiang120/SEAKMC2_py',
+    url='https://github.com/TaoLiang120/SEAKMC2_py_parallel',
 )
