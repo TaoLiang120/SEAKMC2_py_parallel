@@ -164,8 +164,7 @@ def get_dynmatAV(idav, thissett, thisAV, force_evaluator, thiscolor, istep, DynM
         local_rank = comm.Get_rank()
         if local_rank == 0:
             outf = os.path.join(DynMatOutpath, "KMC_" + str(istep) + "_AV_" + str(idav) + ".dat")
-            if not os.path.exists(outf):
-                shutil.copy(fname, outf)
+            shutil.copy(fname, outf)  # overwrite: a file left by an earlier run in this folder is stale
     delimiter = thissett.dynamic_matrix["delimiter"]
     vibcut = thissett.dynamic_matrix["VibCut"]
     LowerHalfMat = thissett.dynamic_matrix["LowerHalfMat"]
