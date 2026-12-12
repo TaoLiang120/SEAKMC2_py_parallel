@@ -2889,7 +2889,6 @@ class ActiveVolume(SeakmcData, MSONable):
                 filename = fileheader + DispStyles[m] + ".dat"
                 if isinstance(OutPath, str): filename = os.path.join(OutPath, filename)
                 newdata.to_lammps_data(filename, to_atom_style=False, distance=self.sett.system["significant_figures"])
-        comm_world.Barrier()
 
     def Write_Sep_avSPs(self, SPlist, fileheader, OutPath=False, DispStyle="SP",
                           Invisible=True, Reset_Index=False):
@@ -2930,7 +2929,6 @@ class ActiveVolume(SeakmcData, MSONable):
                     if isinstance(OutPath, str): filename = os.path.join(OutPath, filename)
                     thisdata.to_lammps_data(filename, to_atom_style=False,
                                             distance=self.sett.system["significant_figures"])
-        comm_world.Barrier()
 
 
 class ActiveVolumeSPS(ActiveVolume):
